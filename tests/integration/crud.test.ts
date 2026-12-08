@@ -119,7 +119,7 @@ test('registration, login, private profile, public posts and ownership', async (
   await request('/api/auth/login', 'POST', { email: 'missing@example.test', password }, 401, null)
   const { result: login } = await request('/api/auth/login', 'POST', { email: member.email, password }, 200, null)
   assert.equal(login.data.user.id, member.id)
-  for (const path of ['/api/me', '/api/auth/me', '/api/v1/me']) {
+  for (const path of ['/api/me', '/api/auth/me']) {
     const { result } = await request(path, 'GET', undefined, 200, token)
     assert.equal(result.data.id, member.id)
   }

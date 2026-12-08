@@ -38,9 +38,7 @@ app.get('/health/ready', async (c) => {
   }
 })
 app.route('/api/auth', authRoutes)
-app.route('/api/v1/auth', authRoutes)
 app.route('/api', api)
-app.route('/api/v1', api)
 
 export default app
 export type AppType = typeof api

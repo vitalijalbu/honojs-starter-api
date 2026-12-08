@@ -37,7 +37,7 @@ test('public routes validate inputs before database queries', async () => {
 })
 
 test('protected routes reject absent and invalid tokens', async () => {
-  for (const path of ['/api/me', '/api/auth/me', '/api/users', '/api/me/posts', '/api/v1/me']) {
+  for (const path of ['/api/me', '/api/auth/me', '/api/users', '/api/me/posts']) {
     for (const authorization of ['', 'Bearer invalid-token']) {
       const response = await app.request(path, { headers: { Authorization: authorization } })
       assert.equal(response.status, 401, path)
