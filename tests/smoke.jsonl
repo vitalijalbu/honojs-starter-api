@@ -1,0 +1,12 @@
+{"path":"/health","expect":{"status":200,"body":{"status":"ok"}}}
+{"path":"/health/ready","expect":{"status":200,"body":{"database":"connected"}}}
+{"path":"/api/posts?per_page=1","expect":{"status":200,"body":{"meta":{"per_page":1}}}}
+{"path":"/api/users","expect":{"status":401,"body":{"error":{"code":"UNAUTHENTICATED"}}}}
+{"path":"/api/me","expect":{"status":401,"body":{"error":{"code":"UNAUTHENTICATED"}}}}
+{"path":"/api/auth/me","expect":{"status":401}}
+{"path":"/missing","expect":{"status":404,"body":{"error":{"code":"NOT_FOUND"}}}}
+{"path":"/api/posts/bad-id","expect":{"status":422,"body":{"error":{"code":"VALIDATION_ERROR"}}}}
+{"path":"/api/posts?per_page=101","expect":{"status":422}}
+{"method":"POST","path":"/api/auth/register","body":{"name":"","email":"invalid","password":"short"},"expect":{"status":422}}
+{"method":"POST","path":"/api/auth/login","body":{"email":"invalid"},"expect":{"status":422}}
+{"method":"POST","path":"/api/posts","body":{},"expect":{"status":401}}

@@ -1,0 +1,40 @@
+import { count, desc, eq } from 'drizzle-orm'
+import { db } from '@/database/index.js'
+import { {{tableVariable}} } from '@/database/tables/{{file}}.js'
+import type { Create{{model}}, Update{{model}} } from '@/requests/{{file}}.js'
+import { ApiError } from '@/support/api-error.js'
+import { offset, paginated, type Pagination } from '@/support/pagination.js'
+
+export type {{model}}Record = typeof {{tableVariable}}.$inferSelect
+
+export class {{model}} {
+  static async paginate(query: Pagination) {
+    const [data, [result]] = await Promise.all([
+      db.select().from({{tableVariable}}).orderBy(desc({{tableVariable}}.id)).limit(query.per_page).offset(offset(query)),
+      db.select({ total: count() }).from({{tableVariable}}),
+    ])
+    return paginated(data, result.total, query)
+  }
+
+  static async findOrFail(id: number) {
+    const [record] = await db.select().from({{tableVariable}}).where(eq({{tableVariable}}.id, id)).limit(1)
+    if (!record) throw new ApiError(404, 'NOT_FOUND', '{{model}} not found')
+    return record
+  }
+
+  static async create(input: Create{{model}}) {
+    const [result] = await db.insert({{tableVariable}}).values(input).$returningId()
+    return {{model}}.findOrFail(result.id)
+  }
+
+  static async update(id: number, input: Update{{model}}) {
+    await {{model}}.findOrFail(id)
+    await db.update({{tableVariable}}).set(input).where(eq({{tableVariable}}.id, id))
+    return {{model}}.findOrFail(id)
+  }
+
+  static async delete(id: number) {
+    const [result] = await db.delete({{tableVariable}}).where(eq({{tableVariable}}.id, id))
+    if (!result.affectedRows) throw new ApiError(404, 'NOT_FOUND', '{{model}} not found')
+  }
+}

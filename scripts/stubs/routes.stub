@@ -1,0 +1,13 @@
+import { Hono } from 'hono'
+import * as controller from '@/controllers/{{file}}-controller.js'
+import { authorizeAdmin } from '@/middleware/auth.js'
+import type { AppEnv } from '@/support/factory.js'
+
+// Mounted after requireAuth in routes/api.ts. Choose your resource's policy here.
+export const {{variable}}Routes = new Hono<AppEnv>()
+  .use('*', async (c, next) => { authorizeAdmin(c.get('user')); await next() })
+  .get('/', controller.index)
+  .post('/', controller.store)
+  .get('/:id', controller.show)
+  .patch('/:id', controller.update)
+  .delete('/:id', controller.destroy)

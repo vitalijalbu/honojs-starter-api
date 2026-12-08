@@ -1,0 +1,9 @@
+import type { {{model}}Record } from '@/models/{{file}}.js'
+import { createResource } from '@/support/resource.js'
+
+export const {{model}}Resource = createResource((record: {{model}}Record) => ({
+  id: record.id,
+  name: record.name,
+  createdAt: record.createdAt.toISOString(),
+  updatedAt: record.updatedAt.toISOString(),
+}))

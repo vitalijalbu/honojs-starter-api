@@ -1,0 +1,25 @@
+import { defineHandler } from '@/support/factory.js'
+import { {{model}} } from '@/models/{{file}}.js'
+import { {{model}}Resource } from '@/resources/{{file}}-resource.js'
+import { idParams, paginationQuery } from '@/requests/common.js'
+import { store{{model}}Request, update{{model}}Request } from '@/requests/{{file}}.js'
+
+export const index = defineHandler({ query: (value) => paginationQuery.parse(value) })(
+  async (_c, { query }) => {{model}}Resource.collection(await {{model}}.paginate(query)),
+)
+export const show = defineHandler({ param: (value) => idParams.parse(value) })(
+  async (_c, { param }) => {{model}}Resource.make(await {{model}}.findOrFail(param.id)),
+)
+export const store = defineHandler({ json: (value) => store{{model}}Request.parse(value) })(
+  async (c, { json }) => {
+    const record = await {{model}}.create(json)
+    c.header('Location', `/api/{{route}}/${record.id}`)
+    return c.json({{model}}Resource.make(record), 201)
+  },
+)
+export const update = defineHandler({ param: (value) => idParams.parse(value), json: (value) => update{{model}}Request.parse(value) })(
+  async (_c, { param, json }) => {{model}}Resource.make(await {{model}}.update(param.id, json)),
+)
+export const destroy = defineHandler({ param: (value) => idParams.parse(value) })(
+  async (c, { param }) => { await {{model}}.delete(param.id); return c.body(null, 204) },
+)

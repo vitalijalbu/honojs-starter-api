@@ -1,0 +1,42 @@
+{
+  "name": "hono-rest-starter",
+  "type": "module",
+  "scripts": {
+    "husky": "tsx scripts/husky.ts",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && tsc-alias -p tsconfig.json --resolve-full-paths --resolve-full-extension .js",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "tsx --test tests/*.test.ts",
+    "test:integration": "tsx --test tests/integration/*.test.ts",
+    "db:create": "tsx scripts/db-create.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "db:studio": "drizzle-kit studio",
+    "routes": "hono routes src/app.ts --external mysql2 --external dotenv",
+    "test:smoke": "hono batch tests/smoke.jsonl src/app.ts --external mysql2 --external dotenv --compact"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.0",
+    "jose": "^6.3.0",
+    "mysql2": "^3.26.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@hono/cli": "^1.0.0",
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
+    "tsc-alias": "^1.9.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

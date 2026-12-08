@@ -1,0 +1,8 @@
+import { int, mysqlTable, varchar } from 'drizzle-orm/mysql-core'
+import { timestamps } from '@/database/columns.js'
+
+export const {{tableVariable}} = mysqlTable('{{table}}', {
+  id: int('id', { unsigned: true }).primaryKey().autoincrement(),
+  name: varchar('name', { length: 100 }).notNull(),
+  ...timestamps(),
+})

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1796724144753,
+      "tag": "0000_glamorous_obadiah_stane",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1796724621603,
+      "tag": "0001_auth_and_timestamp_defaults",
+      "breakpoints": true
+    }
+  ]
+}
