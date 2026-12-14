@@ -21,6 +21,8 @@ const schema = z.object({
   JWT_ISSUER: z.string().min(1).default('hono-rest-starter'),
   JWT_AUDIENCE: z.string().min(1).default('hono-rest-api'),
   JWT_TTL_SECONDS: z.coerce.number().int().min(60).max(86400).default(900),
+  // Public URL of the Laravel app's "public" disk, where Spatie media files live as {id}/{file_name}.
+  MEDIA_BASE_URL: z.url().default('https://motormarket.test/storage').transform((url) => url.replace(/\/+$/, '')),
 })
 
 const result = schema.safeParse(process.env)

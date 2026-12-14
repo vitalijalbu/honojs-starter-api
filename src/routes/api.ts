@@ -3,11 +3,13 @@ import * as users from '@/controllers/user-controller.js'
 import * as posts from '@/controllers/post-controller.js'
 import * as auth from '@/controllers/auth-controller.js'
 import { requireAuth } from '@/middleware/auth.js'
+import { listingRoutes } from '@/routes/listing.js'
 import type { AppEnv } from '@/support/factory.js'
 
 export const api = new Hono<AppEnv>()
   .get('/posts', posts.publicIndex)
   .get('/posts/:id', posts.publicShow)
+  .route('/listings', listingRoutes)
   .use('*', requireAuth)
   .get('/me', auth.me)
   .get('/me/posts', posts.index)
