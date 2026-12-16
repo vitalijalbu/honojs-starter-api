@@ -37,6 +37,7 @@ function summary({ listing, media, dealer, ...relations }: ListingWithRelations)
     dealer: dealer && { ...dealer, verifiedAt: iso(dealer.verifiedAt) },
     cover: gallery[0] ? image(gallery[0]) : null,
     photosCount: gallery.length,
+    'ciao': 'ciap'
   }
 }
 
@@ -63,5 +64,6 @@ export const ListingDetailResource = createResource((record: ListingWithRelation
     createdAt: iso(listing.createdAt),
     updatedAt: iso(listing.updatedAt),
     images: record.media.map(image),
+    'ciao': 'ciap'
   }
 })
